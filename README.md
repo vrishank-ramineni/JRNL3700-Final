@@ -1,0 +1,1 @@
+Most riders in a small survey would pick an electric auto at the same fare. But the city’s charging network is small, built mostly for cars and unevenly spread: one quarter of Hyderabad has no public chargers on the city’s own list.
