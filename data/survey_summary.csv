@@ -1,0 +1,43 @@
+question,answer,count,base
+Q1 How often do you take an auto now,Daily,3,22
+Q1 How often do you take an auto now,A few times a week,6,22
+Q1 How often do you take an auto now,A few times a month,3,22
+Q1 How often do you take an auto now,Rarely,9,22
+Q1 How often do you take an auto now,Never,1,22
+Q2 Compared with two years ago,More often,6,22
+Q2 Compared with two years ago,About the same,6,22
+Q2 Compared with two years ago,Less often,9,22
+Q2 Compared with two years ago,I didn't take autos then,1,22
+Q3 Main reason for taking autos less often,Own vehicle,7,9
+Q3 Main reason for taking autos less often,Other,2,9
+Q4 How do you usually get an auto,Uber,13,22
+Q4 How do you usually get an auto,Rapido,8,22
+Q4 How do you usually get an auto,Other,1,22
+Q5 Ridden an electric auto in Hyderabad,"Yes, several times",5,22
+Q5 Ridden an electric auto in Hyderabad,Once or twice,11,22
+Q5 Ridden an electric auto in Hyderabad,No,6,22
+Q6 Noise vs regular auto,Better / Same / Worse,11 / 3 / 2,16
+Q6 Comfort vs regular auto,Better / Same / Worse,9 / 7 / 0,16
+Q6 Fare vs regular auto,Better / Same / Worse,2 / 13 / 1,16
+Q6 Speed of trip vs regular auto,Better / Same / Worse,3 / 13 / 0,16
+Q7 Choice at the same fare,Electric,15,22
+Q7 Choice at the same fare,Regular,3,22
+Q7 Choice at the same fare,No preference,4,22
+Q8 Extra willing to pay per ride,Nothing extra,10,22
+Q8 Extra willing to pay per ride,Up to Rs 5,6,22
+Q8 Extra willing to pay per ride,Up to Rs 10,3,22
+Q8 Extra willing to pay per ride,Up to Rs 20,3,22
+Q9 Heard of the Rs 1.5 lakh scheme,Yes,3,22
+Q9 Heard of the Rs 1.5 lakh scheme,No,17,22
+Q9 Heard of the Rs 1.5 lakh scheme,Not sure,2,22
+Q10 Reasons drivers haven't switched (mentions),Upfront cost,18,22
+Q10 Reasons drivers haven't switched (mentions),Charging access,18,22
+Q10 Reasons drivers haven't switched (mentions),Battery range,11,22
+Q10 Reasons drivers haven't switched (mentions),Not aware of the scheme,8,22
+Q10 Reasons drivers haven't switched (mentions),Resale value,5,22
+Q10 Reasons drivers haven't switched (mentions),Lower earnings,2,22
+Q10 Reasons drivers haven't switched (mentions),Other,2,22
+Q11 Age group,18-24,22,22
+Q12 Gender,Woman,6,22
+Q12 Gender,Man,15,22
+Q12 Gender,Prefer to self-describe,1,22

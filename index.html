@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hyderabad’s riders want electric autos. The charging network isn’t ready for them.</title>
+<meta name="description" content="A data story on why Hyderabad’s auto rickshaws haven’t gone electric, by Vrishank Ramineni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #FFFDF7;
+    --tint: #FBF3DC;
+    --ink: #1F1D1A;
+    --muted: #625D53;
+    --rule: #E6DDC6;
+    --yellow: #F2B705;      /* auto rickshaw yellow */
+    --yellow-deep: #B98700;
+    --green: #1E7A52;       /* electric */
+    --gray: #A9A397;
+    --red: #B5482E;
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+    --sans: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #17150F; --tint: #221F16; --ink: #F1ECDF; --muted: #B4AC99; --rule: #3A3526;
+      --yellow-deep: #F2C53D; --green: #4CC08A; --gray: #7D776A; --red: #E07A5F;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #17150F; --tint: #221F16; --ink: #F1ECDF; --muted: #B4AC99; --rule: #3A3526;
+    --yellow-deep: #F2C53D; --green: #4CC08A; --gray: #7D776A; --red: #E07A5F;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--serif); font-size: 1.125rem; line-height: 1.65;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .column { max-width: 40rem; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  .wide { max-width: 68rem; margin: 2.75rem auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+
+  /* Header: a yellow band like an auto's canopy */
+  .masthead { background: var(--yellow); color: #1F1D1A; }
+  .masthead .column { padding-top: 4rem; padding-bottom: 2.25rem; }
+  .kicker { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 1rem; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.06; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 1.2rem; text-wrap: balance; }
+  .dek { font-size: 1.25rem; line-height: 1.45; margin: 0 0 1.25rem; }
+  .byline { font-family: var(--sans); font-size: 1.1rem; margin: 0; }
+  .byline strong { font-weight: 700; }
+
+  h2 { font-size: 1.6rem; line-height: 1.2; margin: 2.75rem 0 0.75rem; }
+  p { margin: 0 0 1.15rem; }
+  .lede { font-size: 1.28rem; line-height: 1.55; margin-top: 2.25rem; }
+  a { color: var(--green); text-underline-offset: 0.15em; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+  /* Stat strip */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 2rem 0; }
+  .stat { background: var(--bg); padding: 1rem 1.1rem; }
+  .stat b { display: block; font-family: var(--sans); font-size: 2.6rem; line-height: 1; font-weight: 700; color: var(--ink); }
+  .stat span { display: block; font-family: var(--sans); font-size: 1.05rem; color: var(--muted); margin-top: 0.35rem; line-height: 1.3; }
+  .stat.zero b { color: var(--red); }
+
+  /* Figures */
+  figure { margin: 0; }
+  .fig { background: var(--tint); border: 1px solid var(--rule); padding: 1.4rem 1.25rem 1rem; }
+  .figure-title { font-family: var(--sans); font-weight: 700; font-size: 1.45rem; line-height: 1.2; margin: 0 0 0.25rem; }
+  .figure-sub { font-family: var(--sans); font-size: 1.1rem; color: var(--muted); margin: 0 0 1rem; line-height: 1.35; }
+  figcaption { font-family: var(--sans); font-size: 1.02rem; color: var(--muted); margin-top: 0.85rem; line-height: 1.4; }
+  .toggle { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 0 0 1rem; background: var(--bg); }
+  .toggle button { font-family: var(--sans); font-size: 1.1rem; font-weight: 600; color: var(--muted); background: transparent; border: 0; padding: 0.45rem 0.9rem; cursor: pointer; min-height: 2.6rem; }
+  .toggle button + button { border-left: 1px solid var(--rule); }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .head-swap { transition: opacity 0.2s ease; }
+  .head-swap.swap { opacity: 0; }
+
+  /* Map */
+  .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.25rem; align-items: start; }
+  .zones { font-family: var(--sans); }
+  .zones h3 { font-size: 1.15rem; margin: 0 0 0.6rem; font-weight: 700; }
+  .zone { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.5rem; margin-bottom: 0.7rem; font-size: 1.05rem; }
+  .zone .bar { grid-column: 1 / -1; height: 10px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+  .zone .bar i { display: block; height: 100%; background: var(--yellow-deep); width: 0; transition: width 0.9s cubic-bezier(.2,.8,.2,1); }
+  .zone.empty b { color: var(--red); }
+  .legend { font-family: var(--sans); font-size: 1rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.8rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; display: inline-block; }
+  .map-embed { height: 620px; border: 1px solid var(--rule); background: #FFFFFF; }
+  .map-embed iframe { border: 0; width: 100%; height: 100%; display: block; }
+  #density-map .cell { opacity: 0; transition: opacity 0.45s ease; transition-delay: var(--d); }
+  #density-map.revealed .cell { opacity: 1; }
+  #density-map .cell:hover, #density-map .cell:focus, #density-map circle:focus { outline: none; stroke: var(--ink); stroke-width: 2; }
+  #density-map text.halo { stroke: var(--bg); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+  #density-map .map-layer { transition: opacity 0.3s ease; }
+  .legend .sq { width: 0.9rem; height: 0.9rem; border-radius: 2px; display: inline-block; }
+  .legend .ln { width: 1.4rem; border-top: 2px dashed var(--ink); display: inline-block; }
+
+  /* Bar charts */
+  .chart-box { position: relative; }
+  svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+  svg.chart text { font-family: var(--sans); }
+  .val-bg { fill: var(--tint); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--sans); font-size: 1rem; line-height: 1.35; padding: 0.45rem 0.65rem; border-radius: 4px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 3; }
+  .callout { font-family: var(--sans); font-size: 1.15rem; border-left: 4px solid var(--yellow); padding: 0.2rem 0 0.2rem 0.8rem; margin: 0.9rem 0 0; }
+
+  .notes { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding-top: 0.5rem; font-size: 1rem; }
+  .notes h2 { font-size: 1.25rem; margin-top: 2rem; }
+  .notes ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+  .notes li { margin-bottom: 0.4rem; }
+  footer { font-family: var(--sans); color: var(--muted); font-size: 1.05rem; padding-top: 2.5rem; padding-bottom: 4rem; }
+
+  @media (max-width: 760px) {
+    .map-grid { grid-template-columns: 1fr; }
+    .map-embed { height: 560px; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 1.0625rem; }
+    .masthead .column { padding-top: 2.5rem; }
+    .lede, .dek { font-size: 1.15rem; }
+    .toggle { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; }
+    .toggle button { padding: 0.45rem 0.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zone .bar i, .head-swap, #density-map .cell { transition: none; }
+    #density-map .cell { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<article>
+  <header class="masthead">
+    <div class="column">
+      <p class="kicker">Hyderabad · Electric autos</p>
+      <h1>Hyderabad’s riders want electric autos. The charging network isn’t ready for them.</h1>
+      <p class="dek">Most riders in a small survey would pick an electric auto at the same fare. But the city’s charging network is small, built mostly for cars and unevenly spread: one quarter of Hyderabad has no public chargers on the city’s own list.</p>
+      <p class="byline">By <strong>Vrishank Ramineni</strong> &nbsp;|&nbsp; JRNL 3700 final project, December 2026</p>
+    </div>
+  </header>
+
+  <div class="column">
+    <p class="lede">Telangana is ready to spend Rs 200 crore turning Hyderabad’s petrol and diesel autos electric, offering owners up to Rs 1.5 lakh each to convert 18,766 vehicles. It is the state’s second push. An earlier effort to get drivers to convert voluntarily fell short of what officials expected.</p>
+    <p>It is tempting to blame drivers for holding out, or riders for not caring. But when I surveyed 22 Hyderabad riders, demand was not the problem. Most would choose an electric auto if it cost the same, and riders named charging access as often as upfront cost when asked what holds drivers back. The infrastructure data points the same way.</p>
+  </div>
+
+  <div class="wide">
+    <div class="stats" aria-label="Key numbers">
+      <div class="stat"><b>68%</b><span>of surveyed riders would choose an electric auto at the same fare</span></div>
+      <div class="stat"><b>19</b><span>battery-swapping facilities reported in Hyderabad, the kind e-autos rely on</span></div>
+      <div class="stat"><b>1 lakh+</b><span>autos estimated in the city’s core urban region</span></div>
+      <div class="stat zero"><b>0</b><span>public chargers in the city’s southwest quarter, on GHMC’s list of 71</span></div>
+    </div>
+  </div>
+
+  <div class="column">
+    <h2>Riders want electric, just not at a premium</h2>
+    <p>Fifteen of the 22 riders surveyed said they would choose an electric auto over a petrol, diesel or gas one if the fare were the same. Only three would pick the regular auto. Among the 16 who had ridden an electric auto, most said it was quieter and more comfortable, and most said the fare and trip speed were about the same.</p>
+    <p>That support has a ceiling, though. Nearly half of riders would pay nothing extra for an electric ride, and nearly three in four would pay no more than Rs 5. Switching has to pay off for drivers through lower running costs, because riders will not cover the difference.</p>
+  </div>
+
+  <section class="wide" aria-labelledby="demand-title">
+    <figure class="fig">
+      <div class="toggle" role="group" aria-label="Choose a question" id="demand-toggle">
+        <button type="button" data-v="choice" aria-pressed="true">Same fare</button>
+        <button type="button" data-v="pay" aria-pressed="false">Pay extra?</button>
+      </div>
+      <div class="head-swap" id="demand-head">
+        <p class="figure-title" id="demand-title"></p>
+        <p class="figure-sub" id="demand-sub"></p>
+      </div>
+      <div class="chart-box" id="demand-box"><svg class="chart" id="demand-chart" role="img" aria-labelledby="demand-title demand-sub"></svg><div class="tip" hidden></div></div>
+      <p class="callout" id="demand-callout"></p>
+      <figcaption>Source: Original survey of 22 Hyderabad riders, November–December 2026. Respondents were friends and classmates aged 18–24; results describe this group, not all riders.</figcaption>
+    </figure>
+  </section>
+
+  <div class="column">
+    <h2>Charging ties with cost as the barrier riders see</h2>
+    <p>Asked why more drivers haven’t switched, 18 of 22 riders named upfront cost, and 18 named charging access. Battery range, another way of saying drivers worry about running out of charge, came next with 11 mentions. Eight riders said drivers may simply not know about the government scheme, which fits another finding: 17 of the 22 riders had never heard of it themselves.</p>
+    <p>These are riders’ views of drivers’ problems, not drivers’ own answers. But they line up with what the city’s infrastructure looks like.</p>
+  </div>
+
+  <section class="wide" aria-labelledby="barrier-title">
+    <figure class="fig">
+      <div class="toggle" role="group" aria-label="Choose a view" id="barrier-toggle">
+        <button type="button" data-v="barriers" aria-pressed="true">Barriers</button>
+        <button type="button" data-v="compare" aria-pressed="false">E-auto vs regular</button>
+      </div>
+      <div class="head-swap" id="barrier-head">
+        <p class="figure-title" id="barrier-title"></p>
+        <p class="figure-sub" id="barrier-sub"></p>
+      </div>
+      <div class="chart-box" id="barrier-box"><svg class="chart" id="barrier-chart" role="img" aria-labelledby="barrier-title barrier-sub"></svg><div class="tip" hidden></div></div>
+      <figcaption id="barrier-cap"></figcaption>
+    </figure>
+  </section>
+
+  <div class="column">
+    <h2>A network built for cars</h2>
+    <p>Electric autos mostly don’t charge the way electric cars do. Drivers work long shifts and can’t wait hours at a plug, so the e-auto model in Hyderabad leans on battery swapping: a driver trades a drained battery for a charged one in a few minutes. The state’s new scheme assumes it, saying retrofitted autos will have battery-swapping facilities.</p>
+    <p>That network is small. Telangana Today reported 195 charging stations and 19 battery-swapping facilities across Hyderabad. Measured against the estimated 1 lakh+ autos in the city’s core region, that is roughly one swapping facility for every 5,000 autos. Even if only the 18,766 autos in the new scheme switched, each facility would serve nearly 1,000. One of the main swapping providers, RACEnergy, said most of its stations sit on the western side of the city, around Hitec City and Kondapur.</p>
+    <p>The public chargers the city lists are spread just as unevenly. Divide Hyderabad into four quarters around Abids, near the city center, and GHMC’s list of 71 public charging stations puts 30 in the northwest, around the IT corridor and Kukatpally, 21 in the northeast and 20 in the southeast. The southwest quarter has none. That quarter includes the Old City around Charminar, one of the densest parts of Hyderabad, where the closest listed station is in Koti, 2.4 kilometers away.</p>
+    <p>Even where chargers exist, they bunch together. On a grid of 3-kilometer squares, just three squares hold 15 of the 71 stations, while most of the grid has none.</p>
+  </div>
+
+  <section class="wide" aria-labelledby="map-title">
+    <figure class="fig">
+      <p class="figure-title" id="map-title">Hyderabad’s public chargers bunch in the northwest and east. The southwest has none.</p>
+      <p class="figure-sub" id="map-sub">Public EV charging stations on GHMC’s list, counted in 3-kilometer squares. Hover or tap a square for its count.</p>
+      <div class="toggle" role="group" aria-label="Map view" id="map-toggle">
+        <button type="button" data-v="density" aria-pressed="true">Density</button>
+        <button type="button" data-v="points" aria-pressed="false">Stations</button>
+        <button type="button" data-v="quarters" aria-pressed="false">City quarters</button>
+      </div>
+      <div class="map-grid">
+        <!-- STEP: paste your Tableau Public link (or a Google My Maps link) into data-src below. -->
+        <div class="map-embed" id="map-embed" data-src="https://public.tableau.com/app/profile/vrishank.ramineni1167/viz/HyderabadsPublicChargersBunchinNEE/Hyderabadspublicchargersbunchinthenorthwestandeast" hidden></div>
+        <div class="chart-box" id="map-box">
+          <svg class="chart" id="density-map" role="img" aria-label="Density map of 71 public EV charging stations in Hyderabad. 30 are in the northwest quarter, 21 in the northeast, 20 in the southeast and none in the southwest, which includes the Old City."></svg>
+          <div class="tip" hidden></div>
+        </div>
+        <div class="zones" aria-label="Stations by quarter of the city">
+          <h3>Stations by quarter of the city</h3>
+          <div class="zone"><span>Northwest (IT corridor, Kukatpally)</span><b>30</b><div class="bar"><i data-w="30"></i></div></div>
+          <div class="zone"><span>Northeast (Secunderabad, Uppal)</span><b>21</b><div class="bar"><i data-w="21"></i></div></div>
+          <div class="zone"><span>Southeast (LB Nagar, Vanasthalipuram)</span><b>20</b><div class="bar"><i data-w="20"></i></div></div>
+          <div class="zone empty"><span>Southwest (Old City, Rajendranagar)</span><b>0</b><div class="bar"><i data-w="0"></i></div></div>
+          <div class="legend" id="map-legend"></div>
+        </div>
+      </div>
+      <figcaption id="map-cap">Quarters are divided at Abids (17.39°N, 78.475°E), near the city center. Squares are about 3 by 3 kilometers; the grid covers the area spanned by the stations and is not an exact city boundary. Place names are approximate guides. Two listed stations share coordinates, so 71 stations sit at 70 points. These are public chargers mostly used by cars and two-wheelers; battery-swapping stations are not included. Source: Greater Hyderabad Municipal Corporation, list of EV charging stations. Analysis by Vrishank Ramineni.</figcaption>
+    </figure>
+  </section>
+
+  <div class="column">
+    <h2>Superchargers for SUVs, a few swap stations for autos</h2>
+    <p>Private companies are building charging networks in Hyderabad, but mostly for a different customer. Tesla, which opened an experience center in the city, operates 20 Superchargers across India and plans fast-charging corridors on highways connecting Hyderabad with other major cities. Its cheapest Model Y in India costs Rs 50.89 lakh.</p>
+    <p>Those chargers serve car owners on intercity trips. An auto driver needs something closer to a fuel pump: a battery swap near where they pick up passengers, including in the southwest of the city, where the map above is empty.</p>
+
+    <h2>What the government is doing</h2>
+    <p>The state is expanding the network. In November 2026, Telangana’s renewable energy agency invited tenders for 369 new public charging stations. Land is the main obstacle it reports: space inside Greater Hyderabad is expensive, and public bodies and private owners have been reluctant to give it up for charging stations. Whether the new stations reach the neighborhoods where autos work, and whether they include battery swapping, will decide how far the Rs 200 crore goes.</p>
+
+    <h2>What this report can’t show</h2>
+    <p>My survey reached 22 riders, all aged 18 to 24 and mostly men who book through Uber or Rapido, so it reflects young app users rather than all of Hyderabad. The barriers they named are their views of drivers’ problems. The map uses only GHMC’s public list, which does not include private chargers or battery-swapping stations, and its date is not published. The station and auto counts come from different reports and years, so the ratios above are rough. A question for further reporting is where Hyderabad’s swapping stations actually are, and how many drivers use them each day.</p>
+
+    <section class="notes" aria-labelledby="methods">
+      <h2 id="methods">Methods</h2>
+      <p><strong>Survey.</strong> I surveyed 22 friends and classmates who take autos in Hyderabad, using an anonymous Qualtrics form in November and December 2026. All questions were optional. Percentages use all 22 respondents, except the comparison of electric and regular autos, which uses the 16 who had ridden an electric auto. The question on barriers was meant to allow two answers, but the limit did not work, so respondents chose about three each; I report the share of respondents who mentioned each reason. I excluded one joke answer from the open-text responses. One respondent said they no longer live in Hyderabad; because I used the survey’s summary totals, their answers remain in the counts.</p>
+      <p><strong>Map.</strong> I converted GHMC’s PDF list of 71 public EV charging stations to a CSV and corrected one malformed coordinate (station 28) using the map link in the same document. I counted stations in a grid of roughly 3-by-3-kilometer squares, divided the city into four quarters at Abids, and calculated each station’s distance from Charminar.</p>
+      <p><strong>Ratios.</strong> Autos per swapping facility divides the estimated 1 lakh+ autos, and separately the 18,766 autos in the scheme, by the 19 facilities reported by Telangana Today.</p>
+      <p><strong>Data files.</strong> <a href="data/ghmc_ev_charging_stations.csv">Charging stations (CSV)</a> · <a href="data/survey_summary.csv">Survey totals (CSV)</a></p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.deccanchronicle.com/amp/southern-states/telangana/telangana-clears-200-cr-for-e-auto-conversion-1982811">Telangana clears Rs 200 crore for e-auto conversion</a>, Deccan Chronicle</li>
+        <li><a href="https://www.deccanchronicle.com/southern-states/telangana/state-keen-on-pay-by-use-electric-auto-conversion-1930583">State keen on pay-by-use electric auto conversion</a>, Deccan Chronicle</li>
+        <li><a href="https://telanganatoday.com/telangana-govt-gives-contradictory-figures-on-auto-rickshaws-retrofitting-costs">Telangana government gives contradictory figures on autos and retrofitting costs</a>, Telangana Today</li>
+        <li><a href="https://telanganatoday.com/ev-push-in-telangana-hit-by-lack-of-charging-stations">EV push in Telangana hit by lack of charging stations</a>, Telangana Today</li>
+        <li><a href="https://telanganatoday.com/tg-redco-invites-tenders-for-369-public-ev-charging-stations">TG REDCO invites tenders for 369 public EV charging stations</a>, Telangana Today</li>
+        <li><a href="https://www.siasat.com/hyderabad-racenergy-to-set-up-100-battery-stations-for-electric-autos-2328149">RACEnergy to set up 100 battery stations for electric autos</a>, Siasat</li>
+        <li><a href="https://www.autocarindia.com/car-news-amp/tesla-unveils-its-fifth-supercharger-outlet-in-india-439386">Tesla unveils its fifth Supercharger outlet in India</a>, Autocar India</li>
+        <li><a href="https://www.autocarindia.com/car-news-amp/tesla-india-network-expansion-plans-439536">Tesla to expand service network to four new cities</a>, Autocar India</li>
+        <li><a href="https://www.outlookbusiness.com/amp/story/news/tesla-expands-offering-in-india-brings-model-y-premium-rear-wheel-drive-at-5089-lakh">Tesla brings Model Y Premium RWD at Rs 50.89 lakh</a>, Outlook Business</li>
+        <li><a href="https://ghmc.gov.in/quicklinks/List%20of%20EV%20Charging%20Stations%20-%20GHMC.pdf">List of EV charging stations</a>, Greater Hyderabad Municipal Corporation</li>
+        <li><a href="https://public.tableau.com/app/profile/vrishank.ramineni1167/viz/HyderabadsPublicChargersBunchinNEE/Hyderabadspublicchargersbunchinthenorthwestandeast">Interactive charging station map on Tableau Public</a>, Vrishank Ramineni</li>
+      </ul>
+
+      <h2>AI disclosure</h2>
+      <p>I used Claude (Anthropic) to help research sources, convert the GHMC station list to data and build this website.</p>
+    </section>
+  </div>
+</article>
+
+<footer class="column">Reporting, survey and analysis by Vrishank Ramineni for JRNL 3700, Northeastern University.</footer>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // ---------- Reusable animated bar chart ----------
+  // rows: [{label, v, color, tip}] ; values are percentages (0-100)
+  function BarChart(svgId) {
+    this.svg = document.getElementById(svgId);
+    this.box = this.svg.parentNode;
+    this.tip = this.box.querySelector(".tip");
+    this.rows = [];
+    this.anim = null;
+  }
+  BarChart.prototype.draw = function (rows, animate) {
+    var self = this, svg = this.svg, box = this.box;
+    var narrow = box.clientWidth < 560;
+    var W = narrow ? 340 : 820, rowH = 40, top = 6, labelW = narrow ? 132 : 210, right = narrow ? 64 : 90, fs = narrow ? 16 : 16;
+    var plotW = W - labelW - right, H = top + rows.length * rowH + 30;
+    var xs = function (v) { return labelW + v / 100 * plotW; };
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      svg.appendChild(el("line", { x1: xs(v), x2: xs(v), y1: top, y2: top + rows.length * rowH, stroke: css("--rule") }));
+      svg.appendChild(el("text", { x: xs(v), y: H - 8, "text-anchor": "middle", fill: css("--muted"), "font-size": fs - 2 }, v + "%"));
+    });
+    var items = rows.map(function (r, i) {
+      var cy = top + i * rowH + rowH / 2, h = rowH * 0.62;
+      var lab = el("text", { x: labelW - 10, y: cy, "text-anchor": "end", "dominant-baseline": "middle", fill: css("--ink"), "font-size": fs }, r.label);
+      var rect = el("rect", { x: xs(0), y: cy - h / 2, height: h, width: 0, rx: 2, fill: r.color, tabindex: 0 });
+      var bg = el("rect", { class: "val-bg" });
+      var txt = el("text", { y: cy, "dominant-baseline": "middle", fill: css("--ink"), "font-size": fs, "font-weight": 700 });
+      svg.appendChild(lab); svg.appendChild(rect); svg.appendChild(bg); svg.appendChild(txt);
+      function show() {
+        self.tip.innerHTML = r.tip;
+        var s = box.clientWidth / W;
+        self.tip.style.left = Math.min(Math.max((xs(0) + (r.v / 100 * plotW) / 2) * s, 110), box.clientWidth - 110) + "px";
+        self.tip.style.top = (cy - h / 2) * s + "px";
+        self.tip.hidden = false;
+      }
+      rect.addEventListener("mouseenter", show); rect.addEventListener("focus", show);
+      rect.addEventListener("mouseleave", function () { self.tip.hidden = true; });
+      rect.addEventListener("blur", function () { self.tip.hidden = true; });
+      return { r: r, rect: rect, bg: bg, txt: txt };
+    });
+    function set(p) {
+      items.forEach(function (it) {
+        var v = it.r.v * p, w = v / 100 * plotW;
+        it.rect.setAttribute("width", Math.max(w, it.r.v > 0 ? 1 : 0));
+        it.txt.setAttribute("x", xs(0) + w + 6);
+        it.txt.textContent = Math.round(v) + "%";
+        var bb = it.txt.getBBox();
+        it.bg.setAttribute("x", bb.x - 3); it.bg.setAttribute("y", bb.y - 1);
+        it.bg.setAttribute("width", bb.width + 6); it.bg.setAttribute("height", bb.height + 2);
+      });
+    }
+    cancelAnimationFrame(this.anim);
+    if (!animate || reduceMotion) { set(1); return; }
+    var start = null;
+    var step = function (ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / 700, 1);
+      set(1 - Math.pow(1 - p, 3));
+      if (p < 1) self.anim = requestAnimationFrame(step);
+    };
+    set(0);
+    this.anim = requestAnimationFrame(step);
+  };
+
+  // Stacked bars for the e-auto comparison (n = 14)
+  function drawStacked(chart, rows, animate) {
+    var svg = chart.svg, box = chart.box;
+    var narrow = box.clientWidth < 560;
+    var W = narrow ? 340 : 820, rowH = 46, top = 34, labelW = narrow ? 104 : 150, right = 16, fs = 16;
+    var plotW = W - labelW - right, H = top + rows.length * rowH + 8;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var keys = [["Better", css("--green")], ["About the same", css("--gray")], ["Worse", css("--red")]];
+    var lx = narrow ? 0 : labelW;
+    keys.forEach(function (k) {
+      svg.appendChild(el("rect", { x: lx, y: 6, width: 12, height: 12, rx: 2, fill: k[1] }));
+      var t = el("text", { x: lx + 17, y: 12, "dominant-baseline": "middle", fill: css("--ink"), "font-size": fs - 1 }, k[0]);
+      svg.appendChild(t); lx += 17 + t.getBBox().width + 16;
+    });
+    var segs = [];
+    rows.forEach(function (r, i) {
+      var cy = top + i * rowH + rowH / 2, h = rowH * 0.62, x = labelW;
+      svg.appendChild(el("text", { x: labelW - 10, y: cy, "text-anchor": "end", "dominant-baseline": "middle", fill: css("--ink"), "font-size": fs }, r.label));
+      r.counts.forEach(function (n, j) {
+        var w = n / 16 * plotW;
+        var rect = el("rect", { x: x, y: cy - h / 2, height: h, width: 0, fill: keys[j][1], tabindex: n ? 0 : -1 });
+        svg.appendChild(rect);
+        var t = null;
+        if (n > 0 && w > 26) {
+          t = el("text", { x: x + w / 2, y: cy, "text-anchor": "middle", "dominant-baseline": "middle", fill: "#FFFFFF", "font-size": fs, "font-weight": 700 }, n);
+          t.style.opacity = 0; svg.appendChild(t);
+        }
+        (function (label, k, count, cx) {
+          function show() {
+            chart.tip.innerHTML = "<strong>" + label + "</strong><br>" + k + ": " + count + " of 16 riders";
+            var s = box.clientWidth / W;
+            chart.tip.style.left = Math.min(Math.max(cx * s, 100), box.clientWidth - 100) + "px";
+            chart.tip.style.top = (cy - h / 2) * s + "px"; chart.tip.hidden = false;
+          }
+          rect.addEventListener("mouseenter", show); rect.addEventListener("focus", show);
+          rect.addEventListener("mouseleave", function () { chart.tip.hidden = true; });
+          rect.addEventListener("blur", function () { chart.tip.hidden = true; });
+        })(r.label, keys[j][0], n, x + w / 2);
+        segs.push({ rect: rect, x: x, w: w, t: t });
+        x += w;
+      });
+    });
+    function set(p) { segs.forEach(function (s) { s.rect.setAttribute("width", s.w * p); if (s.t) s.t.style.opacity = p > 0.85 ? 1 : 0; }); }
+    cancelAnimationFrame(chart.anim);
+    if (!animate || reduceMotion) { set(1); return; }
+    var start = null;
+    var step = function (ts) { if (start === null) start = ts; var p = Math.min((ts - start) / 700, 1); set(1 - Math.pow(1 - p, 3)); if (p < 1) chart.anim = requestAnimationFrame(step); };
+    set(0); chart.anim = requestAnimationFrame(step);
+  }
+
+  // ---------- Survey data (totals from the Qualtrics results, n = 20) ----------
+  function pct(n, d) { return n / (d || 22) * 100; }
+  var DEMAND = {
+    choice: {
+      title: "Most riders would choose electric if the fare were the same",
+      sub: "“If an electric auto and a regular auto charged the same fare, which would you choose?” Share of 22 riders",
+      callout: "15 of 22 riders would choose the electric auto. Only 3 would choose a regular one.",
+      rows: [["Electric", 15, "--green"], ["No preference", 4, "--gray"], ["Regular auto", 3, "--yellow-deep"]]
+    },
+    pay: {
+      title: "But nearly half wouldn’t pay anything extra for it",
+      sub: "“How much extra per ride would you pay to take an electric auto?” Share of 22 riders",
+      callout: "68% prefer electric at the same price, but only 27% would pay Rs 10 or more extra: a gap of 41 percentage points.",
+      rows: [["Nothing extra", 10, "--gray"], ["Up to Rs 5", 6, "--yellow-deep"], ["Up to Rs 10", 3, "--green"], ["Up to Rs 20", 3, "--green"]]
+    }
+  };
+  var BARRIERS = [["Upfront cost", 18], ["Charging access", 18], ["Battery range", 11], ["Unaware of scheme", 8], ["Resale value", 5], ["Lower earnings", 2], ["Other", 2]];
+  var COMPARE = [{ label: "Noise", counts: [11, 3, 2] }, { label: "Comfort", counts: [9, 7, 0] }, { label: "Fare", counts: [2, 13, 1] }, { label: "Speed of trip", counts: [3, 13, 0] }];
+
+  var demandChart = new BarChart("demand-chart"), barrierChart = new BarChart("barrier-chart");
+  var demandView = "choice", barrierView = "barriers";
+
+  function demandRows() {
+    return DEMAND[demandView].rows.map(function (r) {
+      return { label: r[0], v: pct(r[1]), color: css(r[2]), tip: "<strong>" + r[0] + "</strong><br>" + r[1] + " of 22 riders" };
+    });
+  }
+  function renderDemand(animate) {
+    var d = DEMAND[demandView];
+    document.getElementById("demand-title").textContent = d.title;
+    document.getElementById("demand-sub").textContent = d.sub;
+    document.getElementById("demand-callout").textContent = d.callout;
+    demandChart.draw(demandRows(), animate);
+  }
+  function renderBarrier(animate) {
+    var t = document.getElementById("barrier-title"), s = document.getElementById("barrier-sub"), c = document.getElementById("barrier-cap");
+    if (barrierView === "barriers") {
+      t.textContent = "Riders named charging access as often as upfront cost";
+      s.textContent = "“Why do you think more drivers haven’t switched to electric?” Share of 22 riders who mentioned each reason";
+      c.textContent = "Green bars are charging-related reasons. Riders could pick more than one reason, so shares add up to more than 100%. Source: Original survey of 22 Hyderabad riders, November–December 2026.";
+      barrierChart.draw(BARRIERS.map(function (r) {
+        var infra = r[0] === "Charging access" || r[0] === "Battery range";
+        return { label: r[0], v: pct(r[1]), color: infra ? css("--green") : css("--yellow-deep"), tip: "<strong>" + r[0] + "</strong><br>Mentioned by " + r[1] + " of 22 riders" };
+      }), animate);
+    } else {
+      t.textContent = "Riders who tried an e-auto found it quieter and more comfortable";
+      s.textContent = "“How did it compare with a regular auto?” 16 riders who have ridden an electric auto";
+      c.textContent = "Number of riders giving each answer. Source: Original survey of Hyderabad riders, November–December 2026.";
+      drawStacked(barrierChart, COMPARE, animate);
+    }
+  }
+
+  function wireToggle(id, onChange, headId) {
+    var group = document.getElementById(id);
+    group.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.getAttribute("aria-pressed") === "true") return;
+        group.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var head = headId && document.getElementById(headId);
+        if (head && !reduceMotion) { head.classList.add("swap"); setTimeout(function () { head.classList.remove("swap"); }, 200); }
+        onChange(b.dataset.v);
+      });
+    });
+  }
+  wireToggle("demand-toggle", function (v) { demandView = v; renderDemand(true); }, "demand-head");
+  wireToggle("barrier-toggle", function (v) { barrierView = v; renderBarrier(true); }, "barrier-head");
+
+  // Draw headings now; animate bars when each chart scrolls into view
+  renderDemand(false); renderBarrier(false);
+  function onView(node, fn) {
+    if (!("IntersectionObserver" in window) || reduceMotion) { fn(); return; }
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { fn(); o.disconnect(); } }, { threshold: 0.35 }).observe(node);
+  }
+  onView(document.getElementById("demand-box"), function () { renderDemand(true); });
+  onView(document.getElementById("barrier-box"), function () { renderBarrier(true); });
+  onView(document.querySelector(".zones"), function () {
+    document.querySelectorAll(".zone .bar i").forEach(function (i) { i.style.width = (i.dataset.w / 30 * 100) + "%"; });
+  });
+
+  // ---------- Embedded map (Tableau Public or Google My Maps) ----------
+  var embed = document.getElementById("map-embed"), embedSrc = (embed.getAttribute("data-src") || "").trim(), embedded = false;
+  if (embedSrc) {
+    var url = null, clean = embedSrc.split("#")[0];
+    if (clean.indexOf("public.tableau.com") > -1) {
+      clean = clean.split("?")[0];
+      // Profile links (/app/profile/<user>/viz/<Workbook>/<Sheet>) can't be embedded; use /views/<Workbook>/<Sheet>.
+      var m = clean.match(/\/viz\/([^\/]+)\/([^\/]+)/);
+      url = (m ? "https://public.tableau.com/views/" + m[1] + "/" + m[2] : clean) + "?:embed=y&:showVizHome=no&:display_count=no&:toolbar=bottom";
+    } else if (clean.indexOf("google.com/maps/d/") > -1) {
+      var mid = clean.match(/[?&]mid=([^&]+)/);
+      if (mid) url = "https://www.google.com/maps/d/embed?mid=" + mid[1];
+    }
+    if (url) {
+      var frame = document.createElement("iframe");
+      frame.src = url; frame.title = "Interactive map of public EV charging stations in Hyderabad";
+      frame.loading = "lazy"; frame.allowFullscreen = true;
+      embed.appendChild(frame); embed.hidden = false; embedded = true;
+      document.getElementById("map-box").hidden = true;
+      document.getElementById("map-toggle").hidden = true;
+      document.getElementById("map-sub").textContent = "Public EV charging stations on GHMC’s list. Darker areas have more stations; hover over a station for details, and use the filter to view one quarter of the city at a time.";
+      document.getElementById("map-cap").textContent = "Quarters are divided at Abids (17.39°N, 78.475°E), near the city center. Two listed stations share coordinates, so 71 stations sit at 70 points. These are public chargers mostly used by cars and two-wheelers; battery-swapping stations are not included. Source: Greater Hyderabad Municipal Corporation, list of EV charging stations. Map by Vrishank Ramineni.";
+    }
+  }
+
+  // ---------- Fallback density map (self-contained SVG), used until an embed link is added ----------
+  var STATIONS = [
+    [1,"Doctors Colony, SRNR Stadium, LB Nagar",17.354811,78.545502],[2,"HCU Bus Depot, Serilingampalle",17.462393,78.335075],
+    [3,"Deloitte Meenakshi",17.442509,78.371384],[4,"Opposite DLF Building, Gachibowli",17.447247,78.35302],
+    [5,"Hyderabad Central University bus stop",17.462393,78.335075],[6,"Sachivalayanagar WT",17.329096,78.569298],
+    [7,"Videhinagar BS",17.321072,78.572296],[8,"NGO Colony, Vanasthalipuram",17.328178,78.568779],
+    [9,"RTA Nagole Track",17.369608,78.557564],[10,"Lingampally Railway Station",17.483454,78.316078],
+    [11,"IT Park, Sanathnagar",17.456776,78.442947],[12,"BHEL MIG Colony",17.48694,78.313484],
+    [13,"7 Tombs Road, Tolichowki",17.393564,78.400154],[14,"Opposite Imperial Hotel, Shaikpet",17.397423,78.419769],
+    [15,"Chanda Nagar GHMC office",17.494684,78.325989],[16,"Allwyn X Road",17.494295,78.35025],
+    [17,"Krishna Kanth Park, Yousufguda",17.44124,78.431824],[18,"Opposite NCC Building, Durgam Cheruvu",17.436876,78.388519],
+    [19,"Vivek Vardhini School, Koti",17.38319,78.479065],[20,"LB Stadium",17.399668,78.470924],
+    [21,"Gachibowli Stadium, Mushroom Rock Road",17.450937,78.346451],[22,"Sachivalayanagar Community Hall",17.328781,78.572197],
+    [23,"Vivekananda Nagar Colony Park",17.327856,78.565659],[24,"Telephone Colony",17.36627,78.543617],
+    [25,"Cherlapally BS",17.463289,78.611839],[26,"Vijaya Garden Park",17.372452,78.567909],
+    [27,"GHMC Theme Park, Mallapur",17.445333,78.574318],[28,"GSI Compound Wall",17.364752,78.570258],
+    [29,"Rock Town Colony",17.359948,78.560541],[30,"GHMC Kapra",17.470036,78.566345],
+    [31,"AS Rao Nagar Park",17.480146,78.555634],[32,"Sainikpuri shopping complex",17.483978,78.549637],
+    [33,"Basheer Bagh, Liberty bus stop",17.404833,78.476712],[34,"Indira Park",17.411606,78.485028],
+    [35,"KBR Park Gate 3",17.425592,78.418813],[36,"Gunfoundry",17.395958,78.475026],
+    [37,"Tank Bund",17.411769,78.48208],[38,"Malkam Cheruvu, Shaikpet",17.4180043,78.38837],
+    [39,"NTR Stadium, Lower Tank Bund",17.413127,78.485519],[40,"Padmarao Nagar Park",17.425561,78.506926],
+    [41,"Adikmet Main Road, Amberpet",17.420672,78.524831],[42,"TKR Engineering College Road",17.3308019,78.5377643],
+    [43,"Taj Banjara, Banjara Hills",17.4113673,78.4497064],[44,"Ramanthapur Main Road",17.397857,78.532682],
+    [45,"Saroornagar Circle Office",17.35861,78.536296],[46,"KBR Park Gate 6",17.42015,78.412218],
+    [47,"Khajaguda, Nanakramguda",17.417537,78.367299],[48,"KBR Park Gate 4, Jubilee Hills",17.4238285,78.4127574],
+    [49,"Beside Shell, NGRI",17.411079,78.550262],[50,"KPHB 4th Phase, Kukatpally",17.476926,78.393857],
+    [51,"Yellammakunta Lake",17.499653,78.408455],[52,"Pragathi Nagar lake",17.508206,78.396122],
+    [53,"Uppal to Ramanthapur Road",17.401161,78.545136],[54,"Old Passport Office, Secunderabad",17.439096,78.498848],
+    [55,"Police Quarters, Amberpet",17.387215,78.516632],[56,"Opposite IIIT, Gachibowli",17.450949,78.34648],
+    [57,"Gajula Ramaram Road",17.524278,78.424347],[58,"IDL Lake, near Ashoka Mall",17.479856,78.416919],
+    [59,"Green Hills Road, Kukatpally",17.523904,78.415953],[60,"KPHB Main Road, Pillar 772",17.491292,78.406582],
+    [61,"Gokul Nagar, Secunderabad",17.43082,78.540872],[62,"KPHB Road No. 1, Kukatpally",17.485133,78.399445],
+    [63,"South End Park, Mansoorabad",17.355799,78.5662],[64,"Sachivalayanagar Colony Park",17.324976,78.571389],
+    [65,"ZPHS School",17.347162,78.549217],[66,"St. Johns Road, Secunderabad",17.437424,78.504372],
+    [67,"Esamiya Bazar, Chadarghat",17.381872,78.491508],[68,"Nacharam to Mallapur Road",17.439301,78.560593],
+    [69,"Opposite Uppal Stadium",17.409857,78.552246],[70,"Uppal to Nagole Road, Pillar C819",17.387764,78.558907],
+    [71,"Mallapur to Nacharam Road",17.436518,78.555328]
+  ];
+  var CHARMINAR = [17.3616, 78.4747], ABIDS = [17.39, 78.475];
+  var PLACES = [
+    ["HITEC City", 17.4474, 78.3762], ["Kukatpally", 17.4849, 78.4138], ["Secunderabad", 17.4399, 78.4983],
+    ["Uppal", 17.4058, 78.5591], ["LB Nagar", 17.3457, 78.5522], ["Mehdipatnam", 17.3953, 78.4385],
+    ["Rajendranagar", 17.32, 78.403], ["Charminar (Old City)", 17.3616, 78.4747]
+  ];
+  function km(a, b) {
+    var p = Math.PI / 180, x = (b[1] - a[1]) * p * Math.cos((a[0] + b[0]) / 2 * p), y = (b[0] - a[0]) * p;
+    return 6371 * Math.sqrt(x * x + y * y);
+  }
+  var LAT0 = 17.30, LAT1 = 17.54, LON0 = 78.29, LON1 = 78.63;
+  var DLAT = 3 / 110.57, DLON = 3 / (111.32 * Math.cos(17.42 * Math.PI / 180));
+  var NR = Math.ceil((LAT1 - LAT0) / DLAT), NC = Math.ceil((LON1 - LON0) / DLON);
+  var MW = 720, MH = Math.round(720 * ((LAT1 - LAT0) * 110.57) / ((LON1 - LON0) * 111.32 * Math.cos(17.42 * Math.PI / 180)));
+  function X(lon) { return (lon - LON0) / (LON1 - LON0) * MW; }
+  function Y(lat) { return MH - (lat - LAT0) / (LAT1 - LAT0) * MH; }
+
+  var grid = {};
+  STATIONS.forEach(function (s) {
+    var key = Math.floor((s[2] - LAT0) / DLAT) + "," + Math.floor((s[3] - LON0) / DLON);
+    (grid[key] = grid[key] || []).push(s);
+  });
+  var MAXC = 0; for (var k in grid) MAXC = Math.max(MAXC, grid[k].length);
+
+  var msvg = document.getElementById("density-map"), mbox = document.getElementById("map-box"), mtip = mbox.querySelector(".tip");
+  var layers = {}, mapView = "density";
+
+  function cellColor(n) {
+    if (!n) return "none";
+    var lo = [247, 227, 161], hi = [138, 92, 0], f = (n - 1) / Math.max(MAXC - 1, 1);
+    return "rgb(" + lo.map(function (v, i) { return Math.round(v + (hi[i] - v) * f); }).join(",") + ")";
+  }
+  function showTip(html, x, y) {
+    var s = mbox.clientWidth / MW;
+    mtip.innerHTML = html;
+    mtip.style.left = Math.min(Math.max(x * s, 110), mbox.clientWidth - 110) + "px";
+    mtip.style.top = y * s + "px"; mtip.hidden = false;
+  }
+  function hideTip() { mtip.hidden = true; }
+  function hover(node, html, x, y) {
+    node.setAttribute("tabindex", 0);
+    node.addEventListener("mouseenter", function () { showTip(html, x, y); });
+    node.addEventListener("focus", function () { showTip(html, x, y); });
+    node.addEventListener("mouseleave", hideTip); node.addEventListener("blur", hideTip);
+  }
+
+  function drawMap() {
+    var S = Math.max(1, MW / Math.max(mbox.clientWidth, 1) * 0.62);  // keep labels readable on small screens
+    while (msvg.firstChild) msvg.removeChild(msvg.firstChild);
+    msvg.setAttribute("viewBox", "0 0 " + MW + " " + MH);
+    var clip = el("clipPath", { id: "map-clip" }); clip.appendChild(el("rect", { x: 0, y: 0, width: MW, height: MH }));
+    var defs = el("defs", {}); defs.appendChild(clip); msvg.appendChild(defs);
+    msvg.appendChild(el("rect", { x: 0, y: 0, width: MW, height: MH, fill: css("--bg"), stroke: css("--rule") }));
+
+    // Grid cells
+    layers.cells = el("g", { "clip-path": "url(#map-clip)" });
+    var i = 0;
+    for (var r = 0; r < NR; r++) for (var c = 0; c < NC; c++) {
+      var list = grid[r + "," + c] || [], n = list.length;
+      var x0 = X(LON0 + c * DLON), x1 = X(LON0 + (c + 1) * DLON), y0 = Y(LAT0 + (r + 1) * DLAT), y1 = Y(LAT0 + r * DLAT);
+      var rect = el("rect", { x: x0 + 0.5, y: y0 + 0.5, width: x1 - x0 - 1, height: y1 - y0 - 1, rx: 2,
+        fill: n ? cellColor(n) : "transparent", stroke: css("--rule"), "stroke-width": n ? 0 : 1, class: "cell" });
+      rect.style.setProperty("--d", (i++ * 6) + "ms");
+      if (n) {
+        var names = list.slice(0, 3).map(function (s) { return s[1]; }).join("<br>");
+        hover(rect, "<strong>" + n + (n === 1 ? " station" : " stations") + " in this 3-km square</strong><br>" + names + (n > 3 ? "<br>+" + (n - 3) + " more" : ""), (x0 + x1) / 2, y0);
+      } else {
+        hover(rect, "No listed stations in this 3-km square", (x0 + x1) / 2, y0);
+      }
+      layers.cells.appendChild(rect);
+    }
+    msvg.appendChild(layers.cells);
+
+    // Quarter lines and totals
+    layers.quarters = el("g", { class: "map-layer" });
+    var ax = X(ABIDS[1]), ay = Y(ABIDS[0]);
+    layers.quarters.appendChild(el("line", { x1: ax, x2: ax, y1: 0, y2: MH, stroke: css("--ink"), "stroke-width": 1.5, "stroke-dasharray": "6 5" }));
+    layers.quarters.appendChild(el("line", { x1: 0, x2: MW, y1: ay, y2: ay, stroke: css("--ink"), "stroke-width": 1.5, "stroke-dasharray": "6 5" }));
+    [["Northwest", 30, 80, 58], ["Northeast", 21, MW - 80, 58], ["Southeast", 20, MW - 80, MH - 40], ["Southwest", 0, 80, MH - 40]].forEach(function (q) {
+      var t1 = el("text", { x: q[2], y: q[3] - 8, "text-anchor": "middle", "font-size": 44 * Math.min(S, 1.5), "font-weight": 700, fill: q[1] ? css("--ink") : css("--red"), class: "halo" }, q[1]);
+      var t2 = el("text", { x: q[2], y: q[3] + 14 * Math.min(S, 1.5), "text-anchor": "middle", "font-size": 18 * S, "font-weight": 600, fill: css("--muted"), class: "halo" }, q[0]);
+      layers.quarters.appendChild(t1); layers.quarters.appendChild(t2);
+    });
+    layers.quarters.appendChild(el("text", { x: ax + 6, y: ay + 18 * S, "font-size": 15 * S, fill: css("--ink"), class: "halo" }, "Abids"));
+    msvg.appendChild(layers.quarters);
+
+    // Station points
+    layers.points = el("g", { class: "map-layer" });
+    STATIONS.forEach(function (s) {
+      var dot = el("circle", { cx: X(s[3]), cy: Y(s[2]), r: 5.5 * Math.min(S, 1.4), fill: css("--yellow-deep"), stroke: css("--bg"), "stroke-width": 1.5 });
+      hover(dot, "<strong>" + s[1] + "</strong><br>" + km(CHARMINAR, [s[2], s[3]]).toFixed(1) + " km from Charminar", X(s[3]), Y(s[2]) - 6);
+      layers.points.appendChild(dot);
+    });
+    msvg.appendChild(layers.points);
+
+    // Place labels (approximate)
+    layers.places = el("g", {});
+    PLACES.forEach(function (pl) {
+      var x = X(pl[2]), y = Y(pl[1]), isC = pl[0].indexOf("Charminar") === 0;
+      layers.places.appendChild(el("circle", { cx: x, cy: y, r: (isC ? 6 : 3) * S, fill: isC ? css("--red") : css("--ink"), stroke: css("--bg"), "stroke-width": isC ? 2 : 1 }));
+      var right = x < MW - 150;
+      layers.places.appendChild(el("text", { x: right ? x + 8 : x - 8, y: y + 5, "text-anchor": right ? "start" : "end", "font-size": 16 * S, "font-weight": 600, fill: css("--ink"), class: "halo" }, pl[0]));
+    });
+    msvg.appendChild(layers.places);
+    applyView();
+  }
+
+  var LEGENDS = {
+    density: function () {
+      var steps = [1, Math.ceil(MAXC / 2), MAXC];
+      return '<span><i class="sq" style="background:transparent;border:1px solid var(--rule)"></i>None</span>' +
+        steps.map(function (n) { return '<span><i class="sq" style="background:' + cellColor(n) + '"></i>' + n + (n === MAXC ? " stations" : "") + "</span>"; }).join("");
+    },
+    points: function () { return '<span><i class="dot" style="background:var(--yellow-deep)"></i>Charging station</span><span><i class="dot" style="background:var(--red)"></i>Charminar</span>'; },
+    quarters: function () { return '<span><i class="ln"></i>Quarters divided at Abids</span>'; }
+  };
+  function applyView() {
+    layers.cells.style.opacity = mapView === "density" ? 1 : 0.35;
+    layers.points.style.display = mapView === "points" ? "" : "none";
+    layers.quarters.style.display = mapView === "quarters" ? "" : "none";
+    document.getElementById("map-legend").innerHTML = LEGENDS[mapView]();
+  }
+  if (!embedded) {
+    drawMap();
+    window.redrawMap = function () { drawMap(); msvg.classList.add("revealed"); };
+    onView(mbox, function () { msvg.classList.add("revealed"); });
+  }
+  wireToggle("map-toggle", function (v) { mapView = v; hideTip(); applyView(); });
+
+  var rt, lastW = window.innerWidth;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; renderDemand(false); renderBarrier(false); if (window.redrawMap) window.redrawMap(); }, 150);
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { renderDemand(false); renderBarrier(false); });
+})();
+</script>
+</body>
+</html>

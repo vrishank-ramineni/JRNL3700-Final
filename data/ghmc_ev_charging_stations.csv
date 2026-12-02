@@ -1,0 +1,72 @@
+id,name,lat,lon,km_from_charminar,quarter
+1,"Doctors Colony, SRNR Stadium, LB Nagar",17.354811,78.545502,7.55,Southeast
+2,"HCU Bus Depot, Serilingampalle (GHMC Zonal Commissioner Office)",17.462393,78.335075,18.58,Northwest
+3,Deloitte Meenakshi (opposite Deloitte office),17.442509,78.371384,14.18,Northwest
+4,"Opposite DLF Building, Gachibowli",17.447247,78.35302,16.04,Northwest
+5,Hyderabad Central University (before HCU bus stop),17.462393,78.335075,18.58,Northwest
+6,Sachivalayanagar WT,17.329096,78.569298,10.67,Southeast
+7,Videhinagar BS,17.321072,78.572296,11.3,Southeast
+8,"NGO Colony, Mee Seva Vanasthalipuram",17.328178,78.568779,10.65,Southeast
+9,RTA Nagole Track,17.369608,78.557564,8.84,Southeast
+10,In front of Lingampally Railway Station,17.483454,78.316078,21.61,Northwest
+11,"In front of IT Park, Sanathnagar",17.456776,78.442947,11.11,Northwest
+12,BHEL MIG Colony (beside bus stop),17.48694,78.313484,22.06,Northwest
+13,"7 Tombs Road, Tolichowki Circle",17.393564,78.400154,8.67,Northwest
+14,"Opposite Imperial Hotel, Shaikpet",17.397423,78.419769,7.06,Northwest
+15,Chanda Nagar GHMC office compound,17.494684,78.325989,21.63,Northwest
+16,"Allwyn X Road, beside foot over bridge",17.494295,78.35025,19.8,Northwest
+17,"Krishna Kanth Park, near Yousufguda Basti",17.44124,78.431824,9.96,Northwest
+18,"Opposite NCC Building, Durgam Cheruvu",17.436876,78.388519,12.4,Northwest
+19,"Vivek Vardhini Educational Society High School, Koti",17.38319,78.479065,2.44,Southeast
+20,"LB Stadium, near CCS",17.399668,78.470924,4.25,Northwest
+21,"Mushroom Rock Road, Gachibowli Stadium",17.450937,78.346451,16.85,Northwest
+22,Sachivalayanagar Community Hall,17.328781,78.572197,10.97,Southeast
+23,Vivekananda Nagar Colony Park,17.327856,78.565659,10.36,Southeast
+24,Telephone Colony,17.36627,78.543617,7.33,Southeast
+25,Cherlapally BS,17.463289,78.611839,18.43,Northeast
+26,Vijaya Garden Park,17.372452,78.567909,9.97,Southeast
+27,"GHMC Theme Park, Mallapur",17.445333,78.574318,14.09,Northeast
+28,GSI Compound Wall,17.364752,78.570258,10.15,Southeast
+29,Rock Town Colony,17.359948,78.560541,9.11,Southeast
+30,GHMC Kapra MC,17.470036,78.566345,15.49,Northeast
+31,GHMC AS Rao Nagar Park,17.480146,78.555634,15.73,Northeast
+32,GHMC Sainikpuri shopping complex,17.483978,78.549637,15.76,Northeast
+33,"Basheer Bagh Road, beside Liberty bus stop",17.404833,78.476712,4.81,Northeast
+34,"Indira Park, beside NTR Ground",17.411606,78.485028,5.67,Northeast
+35,KBR Park Gate No. 3,17.425592,78.418813,9.26,Northwest
+36,Gunfoundry,17.395958,78.475026,3.82,Northeast
+37,"Tank Bund, opposite Ramakrishna Math",17.411769,78.48208,5.63,Northeast
+38,"Malkam Cheruvu, Shaikpet Road",17.4180043,78.38837,11.1,Northwest
+39,"In front of NTR Stadium, Lower Tank Bund",17.413127,78.485519,5.84,Northeast
+40,"Beside Gharonda Supermarket, Padmarao Nagar Park",17.425561,78.506926,7.89,Northeast
+41,"Adikmet Main Road, OU, Amberpet",17.420672,78.524831,8.45,Northeast
+42,"TKR Engineering College Road, near GHMC ward office",17.3308019,78.5377643,7.52,Southeast
+43,"Taj Banjara Hotel entrance, Banjara Hills",17.4113673,78.4497064,6.14,Northwest
+44,"Gokul Nagar, Nehru Nagar, Ramanthapur Main Road",17.397857,78.532682,7.36,Northeast
+45,Saroornagar Circle Office,17.35861,78.536296,6.55,Southeast
+46,KBR Park Gate No. 6,17.42015,78.412218,9.29,Northwest
+47,"Khajaguda, Nanakramguda (GHMC garbage collection point)",17.417537,78.367299,12.98,Northwest
+48,"KBR Park Gate No. 4, Jubilee Hills",17.4238285,78.4127574,9.54,Northwest
+49,"Beside Shell, NGRI",17.411079,78.550262,9.72,Northeast
+50,"KPHB 4th Phase, behind Butterfly Park, Kukatpally",17.476926,78.393857,15.43,Northwest
+51,"Opposite Yellammakunta Lake, Medchal",17.499653,78.408455,16.88,Northwest
+52,Pragathi Nagar lake parking,17.508206,78.396122,18.31,Northwest
+53,"Uppal to Ramanthapur Road, near St. Joseph Church",17.401161,78.545136,8.67,Northeast
+54,"Old Passport Office, Shivaji Nagar, Secunderabad",17.439096,78.498848,8.99,Northeast
+55,"Police Quarters, Amberpet",17.387215,78.516632,5.28,Southeast
+56,"Opposite IIIT, TCS Synergy Park, Gachibowli",17.450949,78.34648,16.85,Northwest
+57,"Opposite Maharaja Garden, Gajula Ramaram Road",17.524278,78.424347,18.86,Northwest
+58,"IDL Lake, opposite Ashoka Mall",17.479856,78.416919,14.51,Northwest
+59,"Near Rainbow Vistas, Green Hills Road, Kukatpally",17.523904,78.415953,19.09,Northwest
+60,"Kukatpally to KPHB Main Road, Pillar No. 772",17.491292,78.406582,16.13,Northwest
+61,"Gokul Nagar, Sri Sai Surya Arcade, Secunderabad",17.43082,78.540872,10.42,Northeast
+62,"KPHB Road No. 1, beside Stafitas Arena, Kukatpally",17.485133,78.399445,15.89,Northwest
+63,"South End Park, Mansoorabad",17.355799,78.5662,9.73,Southeast
+64,Sachivalayanagar Colony Park,17.324976,78.571389,11.04,Southeast
+65,ZPHS School,17.347162,78.549217,8.07,Southeast
+66,"St. Johns Road, Mother Teresa Statue, Secunderabad",17.437424,78.504372,9.0,Northeast
+67,"Esamiya Bazar, near Chadarghat Bridge",17.381872,78.491508,2.87,Southeast
+68,Nacharam to Mallapur Road (opposite Lepakshi Furniture),17.439301,78.560593,12.56,Northeast
+69,"Habsiguda to Uppal Main Road, opposite Uppal Stadium",17.409857,78.552246,9.82,Northeast
+70,"Uppal to Nagole Service Road, Metro Pillar C819",17.387764,78.558907,9.4,Southeast
+71,Mallapur to Nacharam Road (opposite Johnson Grammar School),17.436518,78.555328,11.94,Northeast
