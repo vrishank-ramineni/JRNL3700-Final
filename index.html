@@ -38,6 +38,7 @@
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
@@ -155,7 +156,7 @@
     <div class="stats" aria-label="Key numbers">
       <div class="stat"><b>68%</b><span>of surveyed riders would choose an electric auto at the same fare</span></div>
       <div class="stat"><b>19</b><span>battery-swapping facilities reported in Hyderabad, the kind e-autos rely on</span></div>
-      <div class="stat"><b>1 lakh+</b><span>autos estimated in the city’s core urban region</span></div>
+      <div class="stat"><b>1 : 5</b><span>charging stations to petrol pumps in Hyderabad. The Netherlands has 50 chargers per fuel station</span></div>
       <div class="stat zero"><b>0</b><span>public chargers in the city’s southwest quarter, on GHMC’s list of 71</span></div>
     </div>
   </div>
@@ -215,11 +216,6 @@
     <figure class="fig">
       <p class="figure-title" id="map-title">Hyderabad’s public chargers bunch in the northwest and east. The southwest has none.</p>
       <p class="figure-sub" id="map-sub">Public EV charging stations on GHMC’s list, counted in 3-kilometer squares. Hover or tap a square for its count.</p>
-      <div class="toggle" role="group" aria-label="Map view" id="map-toggle">
-        <button type="button" data-v="density" aria-pressed="true">Density</button>
-        <button type="button" data-v="points" aria-pressed="false">Stations</button>
-        <button type="button" data-v="quarters" aria-pressed="false">City quarters</button>
-      </div>
       <div class="map-grid">
         <!-- STEP: paste your Tableau Public link (or a Google My Maps link) into data-src below. -->
         <div class="map-embed" id="map-embed" data-src="https://public.tableau.com/app/profile/vrishank.ramineni1167/viz/HyderabadsPublicChargersBunchinNEE/Hyderabadspublicchargersbunchinthenorthwestandeast" hidden></div>
@@ -241,6 +237,29 @@
   </section>
 
   <div class="column">
+    <h2>What a ready network looks like</h2>
+    <p>The Netherlands, which has Europe’s largest public charging network, shows how far apart the two cities are. By the end of 2025 it had about 209,500 public charging points, against roughly 4,100 fuel stations: about 50 places to charge for every place to fill up. Much of that network sits on residential streets, where people already park.</p>
+    <p>Hyderabad runs the other way. The GHMC area has 900 to 1,000 petrol pumps and 195 charging stations, about one charging station for every five pumps. The comparison is generous to Hyderabad: Dutch figures count individual charging points, while Hyderabad’s count whole stations, which can have several plugs. Even if every Hyderabad station had five plugs, the city would have about one charger per petrol pump, a fiftieth of the Dutch ratio.</p>
+  </div>
+
+  <section class="wide" aria-labelledby="compare-title">
+    <figure class="fig">
+      <div class="toggle" role="group" aria-label="Choose a comparison" id="compare-toggle">
+        <button type="button" data-v="ratio" aria-pressed="true">Chargers per fuel station</button>
+        <button type="button" data-v="hyd" aria-pressed="false">Hyderabad</button>
+        <button type="button" data-v="nl" aria-pressed="false">Netherlands</button>
+      </div>
+      <div class="head-swap" id="compare-head">
+        <p class="figure-title" id="compare-title"></p>
+        <p class="figure-sub" id="compare-sub"></p>
+      </div>
+      <div class="chart-box" id="compare-box"><svg class="chart" id="compare-chart" role="img" aria-labelledby="compare-title compare-sub"></svg><div class="tip" hidden></div></div>
+      <p class="callout" id="compare-callout"></p>
+      <figcaption>Netherlands figures count individual public charging points; Hyderabad figures count charging stations, which may have more than one plug. Hyderabad’s petrol pumps are reported as 900 to 1,000; bars use the lower figure. Sources: Netherlands Enterprise Agency via the European Alternative Fuels Observatory (charging points, December 2025); GlobalData (Dutch service stations, 2023); Deccan Chronicle (Hyderabad petrol pumps); Telangana Today (Hyderabad charging and swapping stations); GHMC (public charger list). Analysis by Vrishank Ramineni.</figcaption>
+    </figure>
+  </section>
+
+  <div class="column">
     <h2>Superchargers for SUVs, a few swap stations for autos</h2>
     <p>Private companies are building charging networks in Hyderabad, but mostly for a different customer. Tesla, which opened an experience center in the city, operates 20 Superchargers across India and plans fast-charging corridors on highways connecting Hyderabad with other major cities. Its cheapest Model Y in India costs Rs 50.89 lakh.</p>
     <p>Those chargers serve car owners on intercity trips. An auto driver needs something closer to a fuel pump: a battery swap near where they pick up passengers, including in the southwest of the city, where the map above is empty.</p>
@@ -255,7 +274,7 @@
       <h2 id="methods">Methods</h2>
       <p><strong>Survey.</strong> I surveyed 22 friends and classmates who take autos in Hyderabad, using an anonymous Qualtrics form in November and December 2026. All questions were optional. Percentages use all 22 respondents, except the comparison of electric and regular autos, which uses the 16 who had ridden an electric auto. The question on barriers was meant to allow two answers, but the limit did not work, so respondents chose about three each; I report the share of respondents who mentioned each reason. I excluded one joke answer from the open-text responses. One respondent said they no longer live in Hyderabad; because I used the survey’s summary totals, their answers remain in the counts.</p>
       <p><strong>Map.</strong> I converted GHMC’s PDF list of 71 public EV charging stations to a CSV and corrected one malformed coordinate (station 28) using the map link in the same document. I counted stations in a grid of roughly 3-by-3-kilometer squares, divided the city into four quarters at Abids, and calculated each station’s distance from Charminar.</p>
-      <p><strong>Ratios.</strong> Autos per swapping facility divides the estimated 1 lakh+ autos, and separately the 18,766 autos in the scheme, by the 19 facilities reported by Telangana Today.</p>
+      <p><strong>Ratios.</strong> Autos per swapping facility divides the estimated 1 lakh+ autos, and separately the 18,766 autos in the scheme, by the 19 facilities reported by Telangana Today. Chargers per fuel station divides the Netherlands’ 209,513 public charging points (December 2025) by its 4,140 service stations (2023), and Hyderabad’s 195 charging stations by the lower reported count of 900 petrol pumps in the GHMC area. The two countries count chargers differently, so the comparison is approximate.</p>
       <p><strong>Data files.</strong> <a href="data/ghmc_ev_charging_stations.csv">Charging stations (CSV)</a> · <a href="data/survey_summary.csv">Survey totals (CSV)</a></p>
 
       <h2>Sources</h2>
@@ -270,6 +289,10 @@
         <li><a href="https://www.autocarindia.com/car-news-amp/tesla-india-network-expansion-plans-439536">Tesla to expand service network to four new cities</a>, Autocar India</li>
         <li><a href="https://www.outlookbusiness.com/amp/story/news/tesla-expands-offering-in-india-brings-model-y-premium-rear-wheel-drive-at-5089-lakh">Tesla brings Model Y Premium RWD at Rs 50.89 lakh</a>, Outlook Business</li>
         <li><a href="https://ghmc.gov.in/quicklinks/List%20of%20EV%20Charging%20Stations%20-%20GHMC.pdf">List of EV charging stations</a>, Greater Hyderabad Municipal Corporation</li>
+        <li><a href="https://deccanchronicle.com/southern-states/telangana/hyderabad-sees-fuel-shortage-commuters-make-a-dash-from-one-bunk-to-other-1946110">Hyderabad sees fuel shortage; commuters make a dash from one bunk to other</a>, Deccan Chronicle</li>
+        <li><a href="https://alternative-fuels-observatory.ec.europa.eu/node/1500">Netherlands charging infrastructure, December 2025</a>, European Alternative Fuels Observatory</li>
+        <li><a href="https://nltimes.nl/2026/01/29/netherlands-triples-public-ev-chargers-210000-five-years-demand-grows">The Netherlands triples public EV chargers to 210,000 in five years</a>, NL Times</li>
+        <li><a href="https://www.globaldata.com/store/?p=1947054">Netherlands forecourt market size and forecast</a>, GlobalData</li>
         <li><a href="https://public.tableau.com/app/profile/vrishank.ramineni1167/viz/HyderabadsPublicChargersBunchinNEE/Hyderabadspublicchargersbunchinthenorthwestandeast">Interactive charging station map on Tableau Public</a>, Vrishank Ramineni</li>
       </ul>
 
@@ -506,7 +529,6 @@
       frame.loading = "lazy"; frame.allowFullscreen = true;
       embed.appendChild(frame); embed.hidden = false; embedded = true;
       document.getElementById("map-box").hidden = true;
-      document.getElementById("map-toggle").hidden = true;
       document.getElementById("map-sub").textContent = "Public EV charging stations on GHMC’s list. Darker areas have more stations; hover over a station for details, and use the filter to view one quarter of the city at a time.";
       document.getElementById("map-cap").textContent = "Quarters are divided at Abids (17.39°N, 78.475°E), near the city center. Two listed stations share coordinates, so 71 stations sit at 70 points. These are public chargers mostly used by cars and two-wheelers; battery-swapping stations are not included. Source: Greater Hyderabad Municipal Corporation, list of EV charging stations. Map by Vrishank Ramineni.";
     }
@@ -678,12 +700,96 @@
     window.redrawMap = function () { drawMap(); msvg.classList.add("revealed"); };
     onView(mbox, function () { msvg.classList.add("revealed"); });
   }
-  wireToggle("map-toggle", function (v) { mapView = v; hideTip(); applyView(); });
+
+
+  // ---------- Fuel vs. charging comparison ----------
+  var fmtN = new Intl.NumberFormat("en-US");
+  var COMPARE_VIEWS = {
+    ratio: {
+      title: "The Netherlands has about 50 chargers for every fuel station. Hyderabad has one for every five petrol pumps.",
+      sub: "Public EV charging points or stations for every fuel station",
+      callout: "Even if each Hyderabad station had five plugs, the city would reach about 1 charger per pump, a fiftieth of the Dutch ratio.",
+      max: 56, ticks: [0, 10, 20, 30, 40, 50], tick: function (v) { return v; },
+      rows: [["Netherlands", 209513 / 4140, "--green", function (v) { return v.toFixed(1); }, "209,513 charging points ÷ 4,140 fuel stations"],
+             ["Hyderabad", 195 / 900, "--yellow-deep", function (v) { return v.toFixed(2); }, "195 charging stations ÷ 900 petrol pumps"]]
+    },
+    hyd: {
+      title: "In Hyderabad, petrol pumps outnumber charging stations nearly five to one",
+      sub: "Fuel and charging locations in Hyderabad",
+      callout: "Hyderabad has 900 to 1,000 places to buy petrol or diesel, but only 19 places to swap an electric battery.",
+      max: 1000, ticks: [0, 250, 500, 750, 1000], tick: function (v) { return fmtN.format(v); },
+      rows: [["Petrol pumps", 900, "--gray", function () { return "900–1,000"; }, "900 to 1,000 petrol pumps in the GHMC area (Deccan Chronicle)"],
+             ["Charging stations", 195, "--green", function (v) { return fmtN.format(Math.round(v)); }, "195 government and private charging stations (Telangana Today)", "Chargers"],
+             ["On GHMC’s public list", 71, "--green", function (v) { return fmtN.format(Math.round(v)); }, "71 stations on GHMC’s list of public chargers", "GHMC list"],
+             ["Battery-swap stations", 19, "--green", function (v) { return fmtN.format(Math.round(v)); }, "19 battery-swapping facilities (Telangana Today)", "Swap stations"]]
+    },
+    nl: {
+      title: "In the Netherlands, charging points outnumber fuel stations about 50 to one",
+      sub: "Fuel stations (2023) and public EV charging points (December 2025), Netherlands",
+      callout: "The Dutch network grew from about 63,000 public charging points in 2020 to nearly 210,000 in 2025.",
+      max: 230000, ticks: [0, 50000, 100000, 150000, 200000], tick: function (v) { return v === 0 ? "0" : v / 1000 + "k"; },
+      rows: [["Public charging points", 209513, "--green", function (v) { return fmtN.format(Math.round(v)); }, "209,513 public charging points, December 2025", "Charging points"],
+             ["Fuel stations", 4140, "--gray", function (v) { return fmtN.format(Math.round(v)); }, "4,140 service stations, 2023"]]
+    }
+  };
+  var cmpView = "ratio", cmp = new BarChart("compare-chart");
+  function drawCompare(animate) {
+    var V = COMPARE_VIEWS[cmpView], svg = cmp.svg, box = cmp.box;
+    document.getElementById("compare-title").textContent = V.title;
+    document.getElementById("compare-sub").textContent = V.sub;
+    document.getElementById("compare-callout").textContent = V.callout;
+    var narrow = box.clientWidth < 560;
+    var W = narrow ? 340 : 820, rowH = 44, top = 6, labelW = narrow ? 128 : 190, right = narrow ? 70 : 110, fs = 16;
+    var plotW = W - labelW - right, H = top + V.rows.length * rowH + 30;
+    var xs = function (v) { return labelW + v / V.max * plotW; };
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    V.ticks.forEach(function (v, k) {
+      if (narrow && k % 2 === 1) return;  // fewer tick labels on small screens
+      svg.appendChild(el("line", { x1: xs(v), x2: xs(v), y1: top, y2: top + V.rows.length * rowH, stroke: css("--rule") }));
+      svg.appendChild(el("text", { x: xs(v), y: H - 8, "text-anchor": "middle", fill: css("--muted"), "font-size": fs - 2 }, V.tick(v)));
+    });
+    var items = V.rows.map(function (r, i) {
+      var cy = top + i * rowH + rowH / 2, h = rowH * 0.62;
+      svg.appendChild(el("text", { x: labelW - 10, y: cy, "text-anchor": "end", "dominant-baseline": "middle", fill: css("--ink"), "font-size": fs }, narrow && r[5] ? r[5] : r[0]));
+      var rect = el("rect", { x: xs(0), y: cy - h / 2, height: h, width: 0, rx: 2, fill: css(r[2]), tabindex: 0 });
+      var bg = el("rect", { class: "val-bg" }), txt = el("text", { y: cy, "dominant-baseline": "middle", fill: css("--ink"), "font-size": fs, "font-weight": 700 });
+      svg.appendChild(rect); svg.appendChild(bg); svg.appendChild(txt);
+      function show() {
+        cmp.tip.innerHTML = "<strong>" + r[0] + "</strong><br>" + r[4];
+        var s = box.clientWidth / W;
+        cmp.tip.style.left = Math.min(Math.max((xs(0) + (r[1] / V.max * plotW) / 2) * s, 130), box.clientWidth - 130) + "px";
+        cmp.tip.style.top = (cy - h / 2) * s + "px"; cmp.tip.hidden = false;
+      }
+      rect.addEventListener("mouseenter", show); rect.addEventListener("focus", show);
+      rect.addEventListener("mouseleave", function () { cmp.tip.hidden = true; });
+      rect.addEventListener("blur", function () { cmp.tip.hidden = true; });
+      return { r: r, rect: rect, bg: bg, txt: txt };
+    });
+    function set(p) {
+      items.forEach(function (it) {
+        var v = it.r[1] * p, w = v / V.max * plotW;
+        it.rect.setAttribute("width", Math.max(w, 2));
+        it.txt.setAttribute("x", xs(0) + Math.max(w, 2) + 6);
+        it.txt.textContent = p < 1 ? it.r[3](v) : it.r[3](it.r[1]);
+        var bb = it.txt.getBBox();
+        it.bg.setAttribute("x", bb.x - 3); it.bg.setAttribute("y", bb.y - 1); it.bg.setAttribute("width", bb.width + 6); it.bg.setAttribute("height", bb.height + 2);
+      });
+    }
+    cancelAnimationFrame(cmp.anim);
+    if (!animate || reduceMotion) { set(1); return; }
+    var start = null;
+    var step = function (ts) { if (start === null) start = ts; var q = Math.min((ts - start) / 700, 1); set(1 - Math.pow(1 - q, 3)); if (q < 1) cmp.anim = requestAnimationFrame(step); };
+    set(0); cmp.anim = requestAnimationFrame(step);
+  }
+  wireToggle("compare-toggle", function (v) { cmpView = v; cmp.tip.hidden = true; drawCompare(true); }, "compare-head");
+  drawCompare(false);
+  onView(document.getElementById("compare-box"), function () { drawCompare(true); });
 
   var rt, lastW = window.innerWidth;
   window.addEventListener("resize", function () {
     clearTimeout(rt);
-    rt = setTimeout(function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; renderDemand(false); renderBarrier(false); if (window.redrawMap) window.redrawMap(); }, 150);
+    rt = setTimeout(function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; renderDemand(false); renderBarrier(false); drawCompare(false); if (window.redrawMap) window.redrawMap(); }, 150);
   });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { renderDemand(false); renderBarrier(false); });
 })();
